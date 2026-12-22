@@ -18,9 +18,14 @@ test('generates one metadata-rich physical page per content item', async () => {
   const file = join(root, 'writing', articles[0].slug, 'index.html');
   const html = await readFile(file, 'utf8');
   assert.match(html, /<base href="\.\.\/\.\.\/">/);
+  assert.match(html, /<html lang="en" data-reading-theme="light">/);
+  assert.match(html, /portfolio-os:reading-theme/);
   assert.match(html, new RegExp(`data-content-slug="${articles[0].slug}"`));
   assert.match(html, /<meta property="og:type" content="article">/);
   assert.match(html, /<div data-content-page><\/div>/);
+
+  const projectHtml = await readFile(join(root, 'projects', projects[0].slug, 'index.html'), 'utf8');
+  assert.doesNotMatch(projectHtml, /data-reading-theme/);
 
   const manifest = JSON.parse(await readFile(join(root, 'content-pages.manifest.json'), 'utf8'));
   assert.deepEqual(manifest.files, [...result.files].sort());

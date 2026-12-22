@@ -219,20 +219,20 @@ test('article display mode sits beside language and persists independently', asy
 
   const themeButton = page.locator('[data-content-theme-toggle]');
   await expect(themeButton).toBeVisible();
-  await expect(themeButton).toHaveAttribute('aria-label', 'Switch to light mode');
-  await expect(page.locator('[data-content-reading-controls] [data-content-language]')).toBeVisible();
-  await expect(page.locator('html')).toHaveAttribute('data-reading-theme', 'dark');
-
-  await themeButton.click();
-  await expect(page.locator('html')).toHaveAttribute('data-reading-theme', 'light');
   await expect(themeButton).toHaveAttribute('aria-label', 'Switch to dark mode');
+  await expect(page.locator('[data-content-reading-controls] [data-content-language]')).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-reading-theme', 'light');
   expect(await page.locator('body').evaluate((element) => getComputedStyle(element).backgroundColor))
     .toBe('rgb(238, 234, 227)');
 
+  await themeButton.click();
+  await expect(page.locator('html')).toHaveAttribute('data-reading-theme', 'dark');
+  await expect(themeButton).toHaveAttribute('aria-label', 'Switch to light mode');
+
   await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-reading-theme', 'light');
+  await expect(page.locator('html')).toHaveAttribute('data-reading-theme', 'dark');
   await expect(page.locator('[data-content-theme-toggle]')).toHaveAttribute(
-    'aria-label', 'Switch to dark mode',
+    'aria-label', 'Switch to light mode',
   );
 });
 
@@ -312,10 +312,13 @@ test('vibe menu pins the music player beside the article and follows the theme',
   await player.locator('[data-vibe-expand]').click();
   await expect(player).toHaveAttribute('data-vibe-view', 'expanded');
 
-  await page.locator('[data-content-theme-toggle]').click();
   await expect(page.locator('html')).toHaveAttribute('data-reading-theme', 'light');
   expect(await player.evaluate((element) => getComputedStyle(element).backgroundColor))
     .toContain('0.972549');
+  await page.locator('[data-content-theme-toggle]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-reading-theme', 'dark');
+  expect(await player.evaluate((element) => getComputedStyle(element).backgroundColor))
+    .not.toContain('0.972549');
 
   await player.locator('[data-vibe-close]').click();
   await expect(player).toBeHidden();

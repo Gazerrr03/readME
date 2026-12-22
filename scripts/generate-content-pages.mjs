@@ -138,8 +138,13 @@ export function buildContentEntries() {
 export function renderEntryPage(entry) {
   const title = escapeHtml(`${entry.title} - QIZHI`);
   const description = escapeHtml(entry.description);
+  const isWriting = entry.kind === 'writing';
+  const htmlAttrs = isWriting ? 'lang="en" data-reading-theme="light"' : 'lang="en"';
+  const themeBootstrap = isWriting
+    ? `\n  <script>try{if(localStorage.getItem('portfolio-os:reading-theme')==='dark')document.documentElement.dataset.readingTheme='dark';}catch{}</script>`
+    : '';
   return `<!doctype html>
-<html lang="en">
+<html ${htmlAttrs}>
 <head>
   <meta charset="UTF-8">
   <base href="../../">
@@ -148,7 +153,7 @@ export function renderEntryPage(entry) {
   <meta name="description" content="${description}">
   <meta property="og:type" content="${entry.ogType}">
   <meta property="og:title" content="${title}">
-  <meta property="og:description" content="${description}">
+  <meta property="og:description" content="${description}">${themeBootstrap}
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/content-page.css">
   <link rel="stylesheet" href="styles/content-finish.css">

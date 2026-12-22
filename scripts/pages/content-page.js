@@ -49,9 +49,9 @@ function resolveReadingTheme() {
     const stored = localStorage.getItem(READING_THEME_KEY);
     if (READING_THEMES.includes(stored)) return stored;
   } catch {
-    // The dark palette remains the safe fallback when storage is unavailable.
+    // The light palette remains the safe fallback when storage is unavailable.
   }
-  return 'dark';
+  return 'light';
 }
 
 function saveReadingTheme(theme) {
