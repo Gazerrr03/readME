@@ -9,8 +9,19 @@
     <description>Qizhi's writing archive, generated from the Portfolio OS article source.</description>
     <language>zh-CN</language>
     <atom:link href="https://gazerrr03.github.io/readME/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 24 Aug 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
     <generator>Portfolio OS static generator</generator>
+    <item>
+      <title>通往缥缈的登云梯</title>
+      <link>https://gazerrr03.github.io/readME/writing/ladder-into-the-mist/?lang=zh-CN</link>
+      <guid isPermaLink="true">https://gazerrr03.github.io/readME/writing/ladder-into-the-mist/</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>前几天在 Codex 里和 GPT-6.3 Astra 聊天，发出去之前，我特意用两对星号框住了一段话，在末尾补了个括号：</description>
+      <category>AI</category>
+      <dc:language>zh-CN</dc:language>
+      <dcterms:created>2026-12-22T00:00:00Z</dcterms:created>
+      <dcterms:modified>2026-12-22T00:00:00Z</dcterms:modified>
+    </item>
     <item>
       <title>热情让我出发，错误让我看见边界，责任让我继续</title>
       <link>https://gazerrr03.github.io/readME/writing/passion-errors-responsibility/?lang=zh-CN</link>

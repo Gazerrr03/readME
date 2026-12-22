@@ -56,7 +56,9 @@ test('every article is localized and well-formed in all locales', () => {
         const wellFormed =
           typeof item === 'string' ||
           (typeof item.h === 'string') ||
+          (typeof item.h3 === 'string') ||
           (typeof item.q === 'string') ||
+          (typeof item.img === 'string' && typeof item.alt === 'string') ||
           (typeof item.a === 'string' && typeof item.href === 'string');
         assert.ok(wellFormed, `${article.slug} malformed body item (${locale})`);
       }

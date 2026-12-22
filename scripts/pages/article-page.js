@@ -24,6 +24,35 @@ function estimateMinutes(body) {
   return Math.max(1, Math.round(cjk / 400 + words / 200));
 }
 
+function appendInlineMarkdown(document, parent, text) {
+  const source = String(text ?? '');
+  const pattern = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|\*\*([^*]+)\*\*|`([^`]+)`|\*([^*]+)\*/g;
+  let lastIndex = 0;
+  let match;
+  while ((match = pattern.exec(source)) !== null) {
+    if (match.index > lastIndex) {
+      parent.append(document.createTextNode(source.slice(lastIndex, match.index)));
+    }
+    if (match[1] && match[2]) {
+      parent.append(createElement(document, 'a', {
+        href: match[2],
+        target: '_blank',
+        rel: 'noreferrer',
+      }, match[1]));
+    } else if (match[3]) {
+      parent.append(createElement(document, 'strong', {}, match[3]));
+    } else if (match[4]) {
+      parent.append(createElement(document, 'code', {}, match[4]));
+    } else if (match[5]) {
+      parent.append(createElement(document, 'em', {}, match[5]));
+    }
+    lastIndex = pattern.lastIndex;
+  }
+  if (lastIndex < source.length) {
+    parent.append(document.createTextNode(source.slice(lastIndex)));
+  }
+}
+
 function renderBody(document, body) {
   const container = createElement(document, 'div', { 'data-content-article-body': '' });
   let leadApplied = false;
@@ -37,7 +66,8 @@ function renderBody(document, body) {
       const paragraph = createElement(document, 'p', {
         ...blockAttributes,
         ...(leadApplied ? {} : { 'data-content-article-lead': '' }),
-      }, item);
+      });
+      appendInlineMarkdown(document, paragraph, item);
       leadApplied = true;
       container.append(paragraph);
       return;
@@ -49,11 +79,39 @@ function renderBody(document, body) {
       }, item.h));
       return;
     }
+    if (item.h3) {
+      container.append(createElement(document, 'h3', {
+        ...blockAttributes,
+        'data-content-article-subsection': '',
+      }, item.h3));
+      return;
+    }
     if (item.q) {
-      container.append(createElement(document, 'blockquote', {
+      const quote = createElement(document, 'blockquote', {
         ...blockAttributes,
         'data-content-quote': '',
-      }, item.q));
+      });
+      appendInlineMarkdown(document, quote, item.q);
+      container.append(quote);
+      return;
+    }
+    if (item.img) {
+      const figure = createElement(document, 'figure', {
+        ...blockAttributes,
+        'data-content-figure': '',
+        'data-content-figure-size': item.size ?? 'default',
+      });
+      const image = createElement(document, 'img', {
+        src: item.img,
+        alt: item.alt ?? '',
+        loading: 'lazy',
+        decoding: 'async',
+      });
+      figure.append(image);
+      if (item.caption) {
+        figure.append(createElement(document, 'figcaption', {}, item.caption));
+      }
+      container.append(figure);
       return;
     }
     if (item.a) {

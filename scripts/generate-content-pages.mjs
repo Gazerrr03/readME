@@ -183,12 +183,17 @@ export function renderArticleMarkdown(article, localeKey) {
       lines.push(item, '');
     } else if (item.h) {
       lines.push(`## ${item.h}`, '');
+    } else if (item.h3) {
+      lines.push(`### ${item.h3}`, '');
     } else if (item.q) {
       const quoteLines = item.q.split('\n');
       const quote = quoteLines
         .map((line, index) => `> ${line}${index < quoteLines.length - 1 ? '\\' : ''}`)
         .join('\n');
       lines.push(quote, '');
+    } else if (item.img) {
+      lines.push(`![${item.alt ?? ''}](../../${item.img})`, '');
+      if (item.caption) lines.push(`*${item.caption}*`, '');
     } else if (item.a) {
       lines.push(`[${item.a}](${item.href})${item.rest ?? ''}`, '');
     }
